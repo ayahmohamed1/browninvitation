@@ -29,9 +29,9 @@
   height: min(94svh, 790px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  padding: 6svh 7% 5svh;
+  padding: 1.2svh 5% 1.2svh;
   background:
     repeating-linear-gradient(0deg, rgba(74,57,47,.018) 0 1px, transparent 1px 4px),
     #eee9df;
@@ -54,84 +54,335 @@
   margin: 0;
 }
 
-.greeting {
-  font-size: clamp(8px, 1.15vw, 13px);
-  letter-spacing: .16em;
-  line-height: 1.5;
+.ceremony-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
-.sprig {
-  margin: clamp(20px, 4vh, 38px) 0 clamp(12px, 2vh, 22px);
-  font-size: clamp(24px, 4vw, 38px);
+.ceremony-header .sprig {
+  margin: -8px 0 -2px;
+  font-size: clamp(20px, 3.5vw, 34px);
   opacity: .55;
 }
 
-.name-one,
-.name-two {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  letter-spacing: .16em;
-  font-size: clamp(24px, 4.2vw, 40px);
-  line-height: 1.05;
+.letters-mark {
+  width: clamp(36px, 5.5svh, 58px);
+  height: clamp(36px, 5.5svh, 58px);
+  object-fit: contain;
+  margin-bottom: 0;
+  opacity: .9;
 }
 
-.and {
-  margin: 4px 0 0 !important;
-  font-family: 'Brush Script MT', cursive;
-  font-size: clamp(24px, 3.5vw, 34px);
-  line-height: 1;
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0;
+  direction: rtl;
+}
+
+.couple-name {
+  margin: 0 !important;
+  font-family: 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', Georgia, serif;
+  font-size: clamp(30px, 5.2vw, 48px);
+  font-weight: 700;
   font-style: italic;
+  line-height: .92;
+  letter-spacing: 0;
+  color: #514237;
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
+  white-space: nowrap;
+  transform: rotate(-2deg);
 }
 
-.message {
-  margin-top: clamp(18px, 3vh, 30px) !important;
-  white-space: pre-line;
-  font-size: clamp(9px, 1.25vw, 14px);
-  letter-spacing: .14em;
-  line-height: 1.7;
+.couple-name.name-two {
+  margin-top: -2px !important;
+  transform: rotate(2deg);
+}
+
+.typed-text {
+  display: inline;
+  white-space: pre-wrap;
+}
+
+.typed-word {
+  display: inline;
+  animation: word-arrive .34s cubic-bezier(.22,.72,.28,1) both;
+}
+
+@keyframes word-arrive {
+  0% {
+    opacity: 0;
+    filter: blur(2.5px);
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-inline-start: 2px;
+  vertical-align: -0.08em;
+  background: currentColor;
+  opacity: .7;
+  animation: caret-blink .55s steps(1) infinite;
+}
+
+.names-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(1px, .5vh, 5px);
+}
+
+.name-ring {
+  width: clamp(24px, 4vw, 38px);
+  height: clamp(24px, 4vw, 38px);
+  display: grid;
+  place-items: center;
+  margin: clamp(-2px, -.2vh, 0px) 0;
+  color: #776052;
+  transform: rotate(-8deg);
+}
+
+.name-ring svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #9a7958;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: none;
+}
+
+.quran-section {
+  width: 100%;
+  margin: clamp(2px, .6vh, 6px) 0 0;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.bismillah {
+  font-family: 'Amiri', 'Aref Ruqaa', 'Traditional Arabic', Georgia, serif;
+  font-size: clamp(11px, 1.5vw, 14px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.quran-verse {
+  max-width: 96%;
+  margin: clamp(3px, .7vh, 7px) auto 0 !important;
+  font-family: 'Amiri', 'Aref Ruqaa', 'Traditional Arabic', Georgia, serif;
+  font-size: clamp(9px, 1.25vw, 12px);
+  font-weight: 700;
+  line-height: 1.42;
+  text-align: justify;
+  text-align-last: center;
+  text-wrap: balance;
+  text-shadow: 0 0 .25px currentColor;
+}
+
+.quran-line {
+  margin: 0 !important;
+  font-family: 'Amiri', 'Aref Ruqaa', 'Traditional Arabic', Georgia, serif;
+  font-size: clamp(9px, 1.25vw, 12px);
+  font-weight: 700;
+  line-height: 1.38;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.quran-line-combined {
+  white-space: nowrap;
+  font-size: clamp(8px, 1.05vw, 10px);
+}
+
+.reveal-item {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(10px) scale(.985);
+}
+
+.invitation.is-opening .reveal-item,
+.invitation.is-open .reveal-item {
+  animation: reveal-calm 1.05s cubic-bezier(.18,.72,.24,1) var(--delay, 0ms) both;
+}
+
+.invitation.is-opening .quran-line,
+.invitation.is-open .quran-line {
+  animation-duration: 1.45s;
+}
+
+.decree {
+  margin-top: clamp(2px, .5vh, 5px) !important;
+  font-family: 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', Georgia, serif;
+  font-size: clamp(12px, 1.8vw, 17px);
+  font-weight: 700;
 }
 
 .floral-divider {
-  margin: clamp(18px, 3vh, 28px) 0 clamp(14px, 2vh, 22px);
+  margin: clamp(2px, .8vh, 8px) 0 clamp(2px, .6vh, 6px);
   opacity: .7;
   letter-spacing: .18em;
   font-size: clamp(12px, 1.5vw, 16px);
 }
 
+.event-details {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(8px, 2vw, 18px);
+  margin-top: clamp(4px, 1vh, 10px);
+  direction: rtl;
+}
+
+.event-detail {
+  min-height: clamp(48px, 7vh, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.detail-icon {
+  width: clamp(38px, 7vw, 66px);
+  height: clamp(38px, 7vw, 66px);
+  margin-bottom: clamp(8px, 1.5vh, 14px);
+  fill: none;
+  stroke: #514237;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .78;
+}
+
+.event-sticker,
+.rings-sticker {
+  width: clamp(32px, 5vw, 48px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(7px, 1.2vh, 12px);
+  border: 1px solid rgba(81,66,55,.22);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255,255,255,.95), transparent 24%),
+    rgba(238,233,223,.92);
+  box-shadow:
+    0 4px 10px rgba(81,66,55,.14),
+    inset 0 0 0 4px rgba(255,255,255,.42);
+  transform: rotate(-4deg);
+}
+
+.event-sticker svg,
+.rings-sticker svg {
+  width: 82%;
+  height: 82%;
+  fill: none;
+  stroke: #776052;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px rgba(81,66,55,.18));
+}
+
+.invitation.is-opening .event-sticker,
+.invitation.is-open .event-sticker {
+  opacity: 0;
+  transform: scale(.65) rotate(-8deg);
+  animation: sticker-arrive .7s cubic-bezier(.18,.75,.3,1.25) forwards;
+}
+
+.invitation.is-opening .location-sticker,
+.invitation.is-open .location-sticker {
+  animation-delay: 10.7s;
+}
+
+.invitation.is-opening .clock-sticker,
+.invitation.is-open .clock-sticker {
+  animation-delay: 11s;
+}
+
+.invitation.is-opening .calendar-sticker,
+.invitation.is-open .calendar-sticker {
+  animation-delay: 10.9s;
+}
+
+.location-sticker svg {
+  fill: none;
+}
+
+.location-sticker svg path {
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.location-sticker svg circle {
+  fill: #776052;
+  stroke: none;
+}
+
+.calendar-sticker svg rect {
+  fill: none;
+  stroke-width: 2;
+}
+
+.calendar-sticker svg path {
+  fill: none;
+  stroke-width: 2;
+}
+
+.event-detail:first-child .detail-icon {
+  fill: none;
+}
+
+.event-detail:nth-child(2) .detail-icon {
+  fill: #514237;
+  stroke: #514237;
+}
+
+.event-detail:nth-child(2) .detail-icon circle:last-of-type {
+  fill: #eee9df;
+}
+
+.event-detail:nth-child(2) .detail-icon path {
+  fill: none;
+  stroke: #eee9df;
+}
+
 .day,
-.location {
-  font-size: clamp(9px, 1.2vw, 13px);
-  letter-spacing: .14em;
-}
-
+.location,
+.venue,
+.time,
 .date {
-  margin: clamp(10px, 1.5vh, 16px) 0 clamp(12px, 2vh, 20px) !important;
-  font-size: clamp(19px, 3.2vw, 30px);
-  letter-spacing: .08em;
+  font-family: Georgia, 'Times New Roman', serif;
+  direction: rtl;
+  line-height: 1.45;
+  letter-spacing: 0;
 }
 
+.venue,
+.day,
 .time {
-  white-space: pre-line;
-  font-size: clamp(9px, 1.25vw, 14px);
-  letter-spacing: .12em;
-  line-height: 1.65;
+  font-size: clamp(12px, 1.8vw, 18px);
+  font-weight: 600;
 }
 
-.card-rule {
-  width: clamp(50px, 8vw, 86px);
-  height: 1px;
-  margin: clamp(16px, 3vh, 28px) 0;
-  background: #665849;
-}
-
-.venue {
-  font-family: 'Brush Script MT', cursive;
-  font-size: clamp(20px, 3.5vw, 34px);
-  color: #776052;
-}
-
-.location {
-  margin-top: 8px !important;
+.location,
+.date {
+  margin-top: 4px !important;
+  font-size: clamp(10px, 1.35vw, 14px);
 }
 
 .card-line {
@@ -155,6 +406,20 @@
 .invitation.is-open .invitation-card > * {
   opacity: 1;
   filter: blur(0);
+}
+
+.invitation.is-opening .letters-mark,
+.invitation.is-open .letters-mark {
+  opacity: 0;
+  animation: seal-appear 1.2s ease 4.4s both;
+}
+
+.invitation.is-opening .name-ring,
+.invitation.is-open .name-ring {
+  opacity: 0;
+  filter: none;
+  transform: scale(.2) rotate(-20deg);
+  animation: ring-settle 1s cubic-bezier(.18,.75,.3,1.25) 9.4s forwards;
 }
 
 .envelope {
@@ -452,12 +717,151 @@
 
   .invitation-card {
     width: 100vw;
-    padding: 6svh 7% 5svh;
+    height: 100svh;
+    min-height: 100svh;
+    max-height: 100svh;
+    padding: 2.5svh 7% 2svh;
+    justify-content: space-evenly;
+    border: 0;
+  }
+
+  .invitation-card::before {
+    inset: 7px;
+  }
+
+  .letters-mark {
+    width: clamp(48px, 8svh, 74px);
+    height: clamp(48px, 8svh, 74px);
+  }
+
+  .quran-section {
+    flex: 0 0 auto;
+  }
+
+  .quran-verse {
+    max-width: 94%;
+    font-size: clamp(12px, 3.35vw, 15px);
+    line-height: 1.38;
+  }
+
+  .quran-line {
+    font-size: clamp(11px, 3.1vw, 14px);
+    line-height: 1.42;
+  }
+
+  .quran-line-combined {
+    font-size: clamp(8px, 2.55vw, 11px);
+  }
+
+  .bismillah {
+    font-size: clamp(12px, 3.4vw, 16px);
+  }
+
+  .couple-name {
+    font-size: clamp(38px, 11vw, 58px);
+  }
+
+  .name-ring {
+    width: clamp(30px, 8vw, 44px);
+    height: clamp(30px, 8vw, 44px);
+  }
+
+  .decree {
+    font-size: clamp(13px, 3.7vw, 17px);
+  }
+
+  .event-details {
+    margin-top: 0;
+  }
+
+  .event-sticker,
+  .rings-sticker {
+    width: clamp(42px, 12vw, 58px);
   }
 }
 
 @keyframes hint-in {
   to { opacity: .78; }
+}
+
+@keyframes seal-appear {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(.82) rotate(-8deg);
+  }
+
+  @keyframes caret-blink {
+    50% { opacity: 0; }
+  }
+  100% {
+    opacity: .9;
+    filter: blur(0);
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes handwritten-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: .12;
+    filter: blur(1.8px);
+  }
+  38% {
+    opacity: .72;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes ring-settle {
+  0% {
+    opacity: 0;
+    transform: scale(.2) rotate(-20deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes reveal-calm {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(12px) scale(.985);
+  }
+  55% {
+    opacity: .72;
+    filter: blur(1.5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sticker-arrive {
+  0% {
+    opacity: 0;
+    transform: scale(.65) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -468,6 +872,20 @@
     animation: none;
     transition-duration: .01ms;
     transition-delay: 0s;
+    opacity: 1;
+    filter: none;
+  }
+
+  .letters-mark,
+  .couple-name,
+  .name-ring,
+  .quran-section p,
+  .floral-divider,
+  .event-details p,
+  .rings-sticker,
+  .detail-icon {
+    clip-path: none;
+    animation: none;
     opacity: 1;
     filter: none;
   }
